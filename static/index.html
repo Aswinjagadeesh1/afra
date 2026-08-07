@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFRA — Agent Forensic Readiness Architecture</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-header__badge">
+        <span class="dot"></span>
+        <span>AFRA Research Prototype v0.1</span>
+      </div>
+      <h1>Agent Forensic Readiness Architecture</h1>
+      <p class="app-header__subtitle">
+        Interactive Witness Layer, Evidence Calibration & Soundness Adjudication System
+      </p>
+    </header>
+
+    <!-- Global Controls -->
+    <div class="controls">
+      <button id="btn-next" class="btn btn--primary">
+        <span>▶</span> Execute Step 1
+      </button>
+      <button id="btn-run-all" class="btn btn--run-all">
+        <span>⚡</span> Run Full Scenario
+      </button>
+      <button id="btn-reset" class="btn btn--danger">
+        <span>↺</span> Reset Scenario
+      </button>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+      <!-- Left Sidebar: Step Tracker -->
+      <aside class="steps-panel glass-card">
+        <div class="glass-card__title">
+          <span class="icon">📋</span> Scenario Steps
+        </div>
+        <div id="steps-list">
+          <!-- Dynamically populated -->
+        </div>
+      </aside>
+
+      <!-- Right Content: Evidence Dashboard -->
+      <main class="content-area">
+
+        <!-- Evidence Artifacts Table -->
+        <section class="glass-card">
+          <div class="glass-card__title" style="justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span class="icon">📂</span> Captured Evidence Chain
+            </div>
+            <span id="artifact-count" class="status-count">0 artifacts</span>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="artifact-table">
+              <thead>
+                <tr>
+                  <th style="width: 90px;">ID</th>
+                  <th>Artifact Label & Payload</th>
+                  <th style="width: 120px;">Generator</th>
+                  <th style="width: 80px;">Tier</th>
+                  <th style="width: 140px;">Dependencies</th>
+                </tr>
+              </thead>
+              <tbody id="artifact-table-body">
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    <div class="empty-state__icon">🔍</div>
+                    <div class="empty-state__text">No evidence artifacts captured yet</div>
+                    <div class="empty-state__hint">Click "Execute Step 1" or "Run Full Scenario" to begin.</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Dependence Graph Section -->
+        <section class="glass-card">
+          <div class="glass-card__title">
+            <span class="icon">🕸️</span> Dependence Graph Edges
+          </div>
+          <div id="graph-container" class="graph-container">
+            <div class="empty-state__hint">Execute scenario to populate dependence graph.</div>
+          </div>
+        </section>
+
+        <!-- Divergence & Contamination Analysis Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg);">
+
+          <!-- Divergence Analysis -->
+          <section class="glass-card">
+            <div class="glass-card__title">
+              <span class="icon">⚡</span> Structural Divergence Analysis
+            </div>
+            <div id="divergence-container">
+              <div class="empty-state__hint">Pending structural divergence check.</div>
+            </div>
+          </section>
+
+          <!-- Contamination Propagation -->
+          <section class="glass-card">
+            <div class="glass-card__title">
+              <span class="icon">☣️</span> Contamination Closure (T5)
+            </div>
+            <div id="contamination-container">
+              <div class="empty-state__hint">Run calibration step to evaluate contamination closure.</div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Adjudication Engine Verdicts -->
+        <section class="glass-card">
+          <div class="glass-card__title">
+            <span class="icon">⚖️</span> Adjudication Engine — 5 Canonical Questions
+          </div>
+          <div id="verdicts-grid" class="verdicts-grid">
+            <div class="empty-state__hint">Pending final adjudication.</div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Fixed Status Bar -->
+  <div class="status-bar">
+    <div id="status-indicator" class="status-indicator"></div>
+    <div id="status-text" class="status-text">Ready</div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
