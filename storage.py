@@ -6,9 +6,9 @@ Provides a minimal in-memory + JSON-file evidence store.  In a
 production system this would be an append-only, hash-chained ledger;
 here we keep it simple for the research prototype.
 
-Key design choice: artifacts are *append-only*.  Once an artifact is
-recorded, its content and metadata are immutable.  The only mutable
-field is `tier`, which is written once during calibration.
+The API exposes appends, but records are mutable Python objects and calibration
+can update tiers repeatedly. This legacy store does not enforce immutability.
+The separate journal.py module provides snapshot capture for the 0.2 workflow.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from .models import Artifact, GeneratorType, TrustTier
 
 class EvidenceStore:
     """
-    Append-only evidence store backed by an in-memory list and an
+    Append-oriented evidence store backed by an in-memory list and an
     optional JSON file on disk.
 
     Usage:
